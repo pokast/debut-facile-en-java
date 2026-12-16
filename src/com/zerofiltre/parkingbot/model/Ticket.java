@@ -41,5 +41,9 @@ public class Ticket {
     this.exitTime = exitTime;
   }
 
-
+  @Override
+  public String toString() {
+    return "Ticket d'un montant de: " +amount+ " € pour vehicule de type " + vehicle.getCategory() + " entré a "+ enteringTime +
+            " et sorti à " + exitTime;
+  }
 }

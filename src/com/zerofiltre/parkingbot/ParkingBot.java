@@ -1,5 +1,9 @@
 package com.zerofiltre.parkingbot;
 
+import com.zerofiltre.parkingbot.model.Bicycle;
+import com.zerofiltre.parkingbot.model.Car;
+import com.zerofiltre.parkingbot.model.Ticket;
+import com.zerofiltre.parkingbot.model.Vehicle;
 import com.zerofiltre.parkingbot.service.ParkingService;
 
 public class ParkingBot {
@@ -17,6 +21,20 @@ public class ParkingBot {
 
   private static void processVehicles() {
 
+    Vehicle vehicle = new Vehicle();
+    vehicle.setRegistrationNumber("LS-456-3T");
+    Ticket vehicleTicket = parkingService.processIncomingVehicle(vehicle);
+    System.out.println(vehicleTicket);
+
+    Vehicle bicycle = new Bicycle();
+    bicycle.setRegistrationNumber("FO-456-PW");
+    Ticket bicycleTicket = parkingService.processIncomingVehicle(bicycle);
+    System.out.println(bicycleTicket);
+
+    Vehicle car = new Car();
+    car.setRegistrationNumber("JDI-48-SOX");
+    Ticket carTicket = parkingService.processIncomingVehicle(car);
+    System.out.println(carTicket);
   }
 
 }
